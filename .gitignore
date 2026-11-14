@@ -1,0 +1,44 @@
+# ============================================================
+# WorkSphere .gitignore
+# ============================================================
+
+# ── Java / Maven ──
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ── Node.js / React ──
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/.vite/
+
+# ── Environment & Secrets ──
+*.env
+.env.*
+!.env.example
+application-prod.yml
+
+# ── IDE ──
+.idea/
+*.iml
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Logs ──
+*.log
+logs/
+
+# ── Coverage & Test Reports ──
+frontend/coverage/
+backend/target/surefire-reports/

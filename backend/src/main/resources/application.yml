@@ -1,0 +1,50 @@
+# ============================================================
+# WorkSphere — Common Configuration (all profiles)
+# ============================================================
+
+spring:
+  application:
+    name: WorkSphere
+
+  # Active profile — overridden by env var SPRING_PROFILES_ACTIVE
+  profiles:
+    active: dev
+
+  # Jackson (JSON serialization)
+  jackson:
+    default-property-inclusion: non_null      # Omit null fields from JSON responses
+    serialization:
+      write-dates-as-timestamps: false        # ISO-8601 format for dates
+    date-format: yyyy-MM-dd'T'HH:mm:ss
+
+# ============================================================
+# Server
+# ============================================================
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# ============================================================
+# JWT Configuration
+# ============================================================
+app:
+  jwt:
+    # MUST be overridden in production via environment variable JWT_SECRET
+    secret: ${JWT_SECRET:ThisIsADevelopmentOnlySecretKeyThatMustBeAtLeast256BitsLong!!}
+    access-token-expiration: 900000           # 15 minutes in milliseconds
+    refresh-token-expiration: 604800000       # 7 days in milliseconds
+
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+# ============================================================
+# Swagger / OpenAPI
+# ============================================================
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
