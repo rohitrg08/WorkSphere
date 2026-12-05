@@ -38,6 +38,14 @@ app:
   cors:
     allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
 
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+
+  seed:
+    enabled: ${SEED_ENABLED:true}
+    admin-email: ${SEED_ADMIN_EMAIL:admin@worksphere.dev}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@12345}
+
 # ============================================================
 # Swagger / OpenAPI
 # ============================================================
